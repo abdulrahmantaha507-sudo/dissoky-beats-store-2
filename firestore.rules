@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    function isAdmin() {
+      return isAuthenticated() && 
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' ||
+         request.auth.token.email == "abdulrahmantaha507@gmail.com");
+    }
+
+    // Beats: Publicly readable, Admin writable
+    match /beats/{beatId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Users: Owner or Admin readable/writable
+    match /users/{userId} {
+      allow read, write: if isOwner(userId) || isAdmin();
+    }
+
+    // Orders: Owner or Admin readable, Owner can create
+    match /orders/{orderId} {
+      allow read: if isOwner(resource.data.userId) || isAdmin();
+      allow create: if isAuthenticated() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+
+    // Email Leads: Admin readable, anyone can create
+    match /emailLeads/{leadId} {
+      allow read: if isAdmin();
+      allow create: if true;
+    }
+  }
+}

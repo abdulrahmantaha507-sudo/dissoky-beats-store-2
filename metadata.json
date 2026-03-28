@@ -1,0 +1,9 @@
+{
+  "name": "DISSOKY - The Analog Emperor",
+  "description": "High-converting beat-selling platform for DISSOKY. Analog, Dark, Experimental beats.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

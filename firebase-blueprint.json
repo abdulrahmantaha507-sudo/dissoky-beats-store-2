@@ -1,0 +1,64 @@
+{
+  "entities": {
+    "Beat": {
+      "title": "Beat",
+      "description": "A digital music product (beat) for sale.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "The title of the beat." },
+        "bpm": { "type": "number", "description": "Beats per minute." },
+        "key": { "type": "string", "description": "Musical key of the beat." },
+        "tags": { "type": "array", "items": { "type": "string" }, "description": "Genre/mood tags." },
+        "price": { "type": "number", "description": "Price in USD." },
+        "audioUrl": { "type": "string", "description": "URL to the audio file." },
+        "coverUrl": { "type": "string", "description": "URL to the cover image." },
+        "genre": { "type": "string", "description": "Primary genre." },
+        "mood": { "type": "string", "description": "Primary mood." },
+        "createdAt": { "type": "number", "description": "Timestamp of creation." }
+      },
+      "required": ["title", "bpm", "key", "price", "audioUrl", "coverUrl"]
+    },
+    "User": {
+      "title": "User",
+      "description": "A registered user of the platform.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "description": "User's email address." },
+        "role": { "type": "string", "enum": ["admin", "user"], "description": "User's role." },
+        "purchasedBeats": { "type": "array", "items": { "type": "string" }, "description": "IDs of beats purchased by the user." },
+        "createdAt": { "type": "number", "description": "Timestamp of registration." }
+      },
+      "required": ["email", "role"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A purchase order for one or more beats.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "ID of the user who made the order." },
+        "beatIds": { "type": "array", "items": { "type": "string" }, "description": "IDs of the beats in the order." },
+        "totalPrice": { "type": "number", "description": "Total price paid." },
+        "status": { "type": "string", "enum": ["pending", "completed", "failed"], "description": "Order status." },
+        "paypalOrderId": { "type": "string", "description": "PayPal order ID." },
+        "createdAt": { "type": "number", "description": "Timestamp of the order." }
+      },
+      "required": ["userId", "beatIds", "totalPrice", "status"]
+    },
+    "EmailLead": {
+      "title": "EmailLead",
+      "description": "A collected email address for marketing.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "description": "The email address." },
+        "createdAt": { "type": "number", "description": "Timestamp of collection." }
+      },
+      "required": ["email"]
+    }
+  },
+  "firestore": {
+    "/beats/{beatId}": { "schema": "Beat", "description": "Collection of beats for sale." },
+    "/users/{userId}": { "schema": "User", "description": "Collection of user profiles." },
+    "/orders/{orderId}": { "schema": "Order", "description": "Collection of purchase orders." },
+    "/emailLeads/{leadId}": { "schema": "EmailLead", "description": "Collection of email leads." }
+  }
+}
